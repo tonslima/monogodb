@@ -38,4 +38,9 @@ public class UserService {
     public List<User> findAll() {
         return this.userRepository.findAll();
     }
+
+    @Transactional
+    public void deleteById(String id) {
+        this.userRepository.deleteById(id);
+    }
 }

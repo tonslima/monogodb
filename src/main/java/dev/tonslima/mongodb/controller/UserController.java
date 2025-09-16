@@ -33,4 +33,9 @@ public class UserController {
     public List<User> getAll() {
         return userService.findAll();
     }
+
+    @DeleteMapping("{id}")
+    public void deleteById(@PathVariable String id) {
+        userService.deleteById(id);
+    }
 }
