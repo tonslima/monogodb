@@ -23,4 +23,9 @@ public class UserController {
     public User update(@RequestBody User user, @PathVariable String id) {
         return userService.updateById(id, user);
     }
+
+    @GetMapping("{id}")
+    public User getById(@PathVariable String id) {
+        return userService.findById(id);
+    }
 }

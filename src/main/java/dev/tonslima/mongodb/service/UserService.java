@@ -28,4 +28,9 @@ public class UserService {
         }
         return null;
     }
+
+    @Transactional(readOnly = true)
+    public User findById(String id) {
+        return this.userRepository.findById(id).orElse(null);
+    }
 }
