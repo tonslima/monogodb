@@ -18,4 +18,14 @@ public class UserService {
     public User create(User user) {
         return userRepository.save(user);
     }
+
+    @Transactional
+    public User updateById(String id, User user) {
+        var existingUser = userRepository.findById(id).orElse(null);
+        if (existingUser.getId() != null) {
+            existingUser.update(user.getName(), user.getEmail());
+            return this.userRepository.save(existingUser);
+        }
+        return null;
+    }
 }

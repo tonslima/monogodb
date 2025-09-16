@@ -18,4 +18,9 @@ public class UserController {
     public User create(@RequestBody User user) {
         return userService.create(user);
     }
+
+    @PatchMapping("/{id}")
+    public User update(@RequestBody User user, @PathVariable String id) {
+        return userService.updateById(id, user);
+    }
 }

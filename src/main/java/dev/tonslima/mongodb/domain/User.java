@@ -17,5 +17,12 @@ public class User {
     private String name;
     private String email;
 
-
+    public void update(String name, String email) {
+        if (name != null) {
+            this.name = name;
+        }
+        if (email != null) {
+            this.email = email;
+        }
+    }
 }
