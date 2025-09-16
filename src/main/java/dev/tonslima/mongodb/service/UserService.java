@@ -1,0 +1,21 @@
+package dev.tonslima.mongodb.service;
+
+import dev.tonslima.mongodb.domain.User;
+import dev.tonslima.mongodb.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+
+    private final UserRepository userRepository;
+
+    @Transactional
+    public User create(User user) {
+        return userRepository.save(user);
+    }
+}
