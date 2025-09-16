@@ -28,4 +28,9 @@ public class UserController {
     public User getById(@PathVariable String id) {
         return userService.findById(id);
     }
+
+    @GetMapping
+    public List<User> getAll() {
+        return userService.findAll();
+    }
 }

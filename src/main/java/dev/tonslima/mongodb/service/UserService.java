@@ -33,4 +33,9 @@ public class UserService {
     public User findById(String id) {
         return this.userRepository.findById(id).orElse(null);
     }
+
+    @Transactional(readOnly = true)
+    public List<User> findAll() {
+        return this.userRepository.findAll();
+    }
 }
